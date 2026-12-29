@@ -2,6 +2,27 @@
 
 All notable changes to dsh-kiro-proxy will be documented in this file.
 
+## [0.2.1] - 2026-12-29
+
+Declares compatibility with the latest DSH release (`0.4.0-rc.1`) for plugin-market
+listing.
+
+### Added
+
+- `engines.dsh: ">=0.2.0-rc.1 <0.5.0-0"` in `package.json`, so DSH accepts the
+  bundle on `0.4.0-rc.1` without a version exemption while keeping previous
+  `0.2.x` / `0.3.x` profiles working.
+- Manifest assertions in `tests/import-integrity.mjs` covering `dsh.bundle.patch`,
+  `engines.dsh` acceptance of `0.4.0-rc.1`, and localized `meta.title`.
+- Bilingual DSH compatibility table in `README.md`.
+
+### Verified
+
+- Checked every DSH surface this plugin uses against the installed `0.4.0-rc.1`
+  sources: `llm.registerAdapter`, `llm.registerConfigurableProviders`,
+  `webServer.register`, `settings.section`, and `modelDirectories.directoryFor`.
+- 14/14 offline suites pass.
+
 ## [0.2.0] - 2026-11-10
 
 Adapts the plugin to **Kiro 1.4.121**. Upgrading Kiro broke chat completely:

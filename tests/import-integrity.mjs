@@ -127,5 +127,31 @@ check('本地辅助函数都有定义或导入', problems.length === 0, problems
   check('挂了 web 路由', registered.routes === 2, registered.routes)
 }
 
+// ── 6. manifest 声明了可安装的 bundle 与 DSH 版本范围（含当前 0.4.0-rc.1）──
+{
+  const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+  check('package.json 声明 dsh.bundle.patch', manifest.dsh?.bundle?.patch === './cordis.patch.yml')
+  check('package.json 声明 engines.dsh', typeof manifest.engines?.dsh === 'string' && manifest.engines.dsh.length > 0)
+  const range = manifest.engines?.dsh ?? ''
+  const lower = />=([0-9][^\s|]+)/.exec(range)?.[1]
+  const upper = /<([0-9][^\s|]+)/.exec(range)?.[1]
+  const compare = (a, b) => {
+    const [av, ap = ''] = a.split('-')
+    const [bv, bp = ''] = b.split('-')
+    const an = av.split('.').map(Number)
+    const bn = bv.split('.').map(Number)
+    for (let i = 0; i < 3; i += 1) if (an[i] !== bn[i]) return an[i] - bn[i]
+    if (ap === bp) return 0
+    if (!ap) return 1
+    if (!bp) return -1
+    return ap < bp ? -1 : 1
+  }
+  const current = '0.4.0-rc.1'
+  const accepted = lower && upper && compare(current, lower) >= 0 && compare(current, upper) < 0
+  check('engines.dsh 接受当前 DSH 0.4.0-rc.1', Boolean(accepted), range)
+  check('locale/en.json 与 locale/zh.json 均有 meta.title', ['en', 'zh'].every(lang =>
+    typeof JSON.parse(readFileSync(join(root, 'locale', `${lang}.json`), 'utf8')).meta?.title === 'string'))
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail === 0 ? 0 : 1)

@@ -1,6 +1,6 @@
 {
   "name": "dsh-kiro-proxy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Kiro (AWS CodeWhisperer) provider route for DeepSeek Harness plus an OpenAI/Anthropic reverse proxy in front of it",
   "license": "MIT",
@@ -67,7 +67,8 @@
     }
   },
   "engines": {
-    "node": "^22.19 || >=24"
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.2.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "test": "node tests/run-all.mjs",

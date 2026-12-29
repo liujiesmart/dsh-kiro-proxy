@@ -6,6 +6,10 @@ Kiro (AWS CodeWhisperer / Amazon Q) as a [DeepSeek Harness](https://github.com/d
 
 No API key, no hand-edited `cordis.yml`: install the bundle and the `kiro-proxy` route appears. If Kiro IDE or the Kiro CLI is already signed in on this machine, chat works immediately.
 
+**v0.2.1 — supports DSH 0.2.x through 0.4.0-rc.1** (verified on the running
+`0.4.0-rc.1` Host). `engines.dsh` declares `>=0.2.0-rc.1 <0.5.0-0`, so the
+latest DSH release accepts the bundle without a version exemption.
+
 **v0.2.0 — required for Kiro 1.4.121+.** Kiro moved its chat traffic to
 `runtime.<region>.kiro.dev`; the older data planes now answer chat with
 `403 FEATURE_NOT_SUPPORTED` ("This version of Kiro is no longer supported").
@@ -13,6 +17,14 @@ On Kiro 1.4.121 every chat turn failed before this release. See
 [CHANGELOG.md](CHANGELOG.md) for the wire details.
 
 This is an independent integration, not affiliated with or endorsed by AWS. Kiro is an Amazon trademark; see [NOTICE.md](NOTICE.md).
+
+## DSH compatibility
+
+| DSH | Status |
+| --- | --- |
+| `0.4.0-rc.1` (latest) | **Supported.** `engines.dsh` accepts `0.4.0-rc.1`; the `llm` adapter, configurable-provider directory, `webServer` prefix routes, and Client settings/model-directory slots used by this plugin are all present in `0.4.0-rc.1`. |
+| `0.2.0-rc.1` – `0.3.x` | **Supported** by the declared `engines.dsh` range (`>=0.2.0-rc.1 <0.5.0-0`). |
+| `<0.2.0-rc.1` or `>=0.5.0-0` | Outside the declared range; DSH refuses the bundle as `incompatible-version`. |
 
 ## Kiro compatibility
 
@@ -230,9 +242,17 @@ MIT. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 不内置 API key、不需要手改 `cordis.yml`：装完 bundle 就有 `kiro-proxy` 路由。本机 Kiro IDE 或
 Kiro CLI 登录过，装完就能直接对话。
 
-**✨ v0.1.7**：修复了图片支持 — 所有支持图片的 Kiro 模型现在都能在 DSH 中正常使用。详见 [IMAGE_SUPPORT_FIX.md](docs/IMAGE_SUPPORT_FIX.md)。
+**v0.2.1**：适配最新 DSH `0.4.0-rc.1`（`engines.dsh` 声明 `>=0.2.0-rc.1 <0.5.0-0`），并继续要求 Kiro 1.4.121+（chat 走 `runtime.<region>.kiro.dev`）。图片支持见 [IMAGE_SUPPORT.md](IMAGE_SUPPORT.md)。
 
 本项目是独立集成，与 AWS 无关；Kiro 是 Amazon 的商标，详见 [NOTICE.md](NOTICE.md)。
+
+## DSH 兼容性
+
+| DSH | 状态 |
+| --- | --- |
+| `0.4.0-rc.1`（最新） | **支持**。`engines.dsh` 接受 `0.4.0-rc.1`；本插件用到的 `llm` adapter、可配置 provider 目录、`webServer` 前缀路由与 Client 设置/模型目录槽位在 `0.4.0-rc.1` 中均存在。 |
+| `0.2.0-rc.1` – `0.3.x` | 声明的 `engines.dsh` 范围（`>=0.2.0-rc.1 <0.5.0-0`）覆盖。 |
+| `<0.2.0-rc.1` 或 `>=0.5.0-0` | 超出声明范围；DSH 会以 `incompatible-version` 拒绝加载。 |
 
 ## 安装
 
